@@ -9564,7 +9564,7 @@ local function buildGui()
     mainGuiRef = gui
     local W, H = 300, 420
     mainFrame=Instance.new("Frame",gui);mainFrame.Name="Main"
-    mainFrame.Size=UDim2.new(0,W,0,H);mainFrame.Position=UDim2.new(1,-W-20,0.5,-H/2)
+    mainFrame.Size=UDim2.new(0,W,0,H);mainFrame.Position=UDim2.new(0,0,0.5,-H/2)
     mainFrame.BackgroundColor3=BG
     mainFrame.BackgroundTransparency=0
     mainFrame.BorderSizePixel=0;mainFrame.ClipsDescendants=true;mainFrame.ZIndex=5
@@ -10073,7 +10073,7 @@ local function buildGui()
         W, H = w, h
         mainFrame.Size = UDim2.new(0, w, 0, h)
         local pos = mainFrame.Position
-        mainFrame.Position = UDim2.new(1, -w - 20, pos.Y.Scale, pos.Y.Offset)
+        mainFrame.Position = UDim2.new(0, 0, pos.Y.Scale, pos.Y.Offset)
     end
 
     local function clearNoneSizeConns()
