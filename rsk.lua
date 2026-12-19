@@ -2244,6 +2244,22 @@ local function applyFOV()
 end
 
 applyFOV()
+
+-- Stretched resolution.
+stretchEnabled = false
+stretchAmount = 0.65
+function setStretchedRes(on)
+    stretchEnabled = on == true
+    pcall(function() RunService:UnbindFromRenderStep("RSKStretchRes") end)
+    if not stretchEnabled then return end
+    RunService:BindToRenderStep("RSKStretchRes", Enum.RenderPriority.Camera.Value + 1, function()
+        local cam = workspace.CurrentCamera
+        if not cam then return end
+        local a = math.clamp(tonumber(stretchAmount) or 0.65, 0.3, 1)
+        cam.CFrame = cam.CFrame * CFrame.new(0, 0, 0, 1, 0, 0, 0, a, 0, 0, 0, 1)
+    end)
+end
+
 workspace:GetPropertyChangedSignal("CurrentCamera"):Connect(function()
     task.wait()
     _attachFOVLock(workspace.CurrentCamera)
@@ -6778,7 +6794,7 @@ saveConfig=function()
             mobileButtonsEnabled=mobileButtonsEnabled==true, mobileButtonsLocked=mobileButtonsLocked==true,
             uiLocked=uiLocked==true,
             mobileButtonsSize=mobileButtonsSize, stealBarScale=stealBarScale, circleButtonsEnabled=circleButtonsEnabled==true,
-            antiKick=antiKickEnabled==true, safeMode=safeModeEnabled==true, fovValue=fovValue, perButtonDrag=true,
+            antiKick=antiKickEnabled==true, safeMode=safeModeEnabled==true, fovValue=fovValue, stretchEnabled=stretchEnabled==true, stretchAmount=stretchAmount, perButtonDrag=true,
             skyTheme=currentSkyTheme, guiTheme=currentGuiTheme,
             autoMoveSwing=autoMoveSwingEnabled==true, autoMoveSwingInterval=autoMoveSwingInterval,
             ragdollGui=true, noCamCollision=noCamCollisionEnabled==true, introEnabled=introEnabled==true,
@@ -9564,7 +9580,7 @@ local function buildGui()
     mainGuiRef = gui
     local W, H = 300, 420
     mainFrame=Instance.new("Frame",gui);mainFrame.Name="Main"
-    mainFrame.Size=UDim2.new(0,W,0,H);mainFrame.Position=UDim2.new(0,0,0.5,-H/2)
+    mainFrame.Size=UDim2.new(0,W,0,H);mainFrame.AnchorPoint=Vector2.new(0.5,0.5);mainFrame.Position=UDim2.new(0,0,0.5,0)
     mainFrame.BackgroundColor3=BG
     mainFrame.BackgroundTransparency=0
     mainFrame.BorderSizePixel=0;mainFrame.ClipsDescendants=true;mainFrame.ZIndex=5
@@ -9579,6 +9595,16 @@ local function buildGui()
         uiScale = s
         mainUiScale.Scale = s
     end
+    -- Colle le menu au bord gauche en tenant compte du UIScale.
+    _G._K7SnapMenuLeft = function()
+        if not (mainFrame and mainFrame.Parent) then return end
+        local sc = mainFrame:FindFirstChild("MainUIScale")
+        local scale = sc and sc.Scale or 1
+        local pos = mainFrame.Position
+        mainFrame.AnchorPoint = Vector2.new(0.5, 0.5)
+        mainFrame.Position = UDim2.new(0, math.floor(mainFrame.Size.X.Offset * scale / 2), pos.Y.Scale, pos.Y.Offset)
+    end
+    pcall(_G._K7SnapMenuLeft)
     local function applyMainUiScale(v)
         local s = tonumber(v)
         if not s then return false end
@@ -9593,6 +9619,7 @@ local function buildGui()
             end
             sc.Scale = s
         end
+        pcall(_G._K7SnapMenuLeft)
         return true
     end
     _G._K7ApplyMainUiScale = applyMainUiScale
@@ -10073,7 +10100,7 @@ local function buildGui()
         W, H = w, h
         mainFrame.Size = UDim2.new(0, w, 0, h)
         local pos = mainFrame.Position
-        mainFrame.Position = UDim2.new(0, 0, pos.Y.Scale, pos.Y.Offset)
+        pcall(_G._K7SnapMenuLeft)
     end
 
     local function clearNoneSizeConns()
@@ -10988,6 +11015,23 @@ local function buildGui()
     -- Visual tab
     pg=tabPages["Visual"]
     mkSectionLbl(pg,"Visual")
+    mkBoxRow(pg,"Custom FOV (1-120)",fovValue,function(v)
+        if v >= 1 and v <= 120 then
+            fovValue = math.floor(v)
+            pcall(function() workspace.CurrentCamera.FieldOfView = fovValue end)
+            saveConfig()
+        end
+    end)
+    setStretchVisual=mkToggle(pg,"Stretched Resolution",function(on)
+        setStretchedRes(on)
+        saveConfig()
+    end)
+    mkBoxRow(pg,"Stretch Amount (0.3-1)",stretchAmount,function(v)
+        if v >= 0.3 and v <= 1 then
+            stretchAmount = v
+            saveConfig()
+        end
+    end)
     setAntiLagVisual=mkToggle(pg,"Anti Lag",function(on) if on then enableAntiLag() else disableAntiLag() end;saveConfig() end)
     setAntiDieVisual=mkToggle(pg,"Anti Die",function(on)
         antiDieEnabled = on == true
@@ -12712,6 +12756,11 @@ local function loadConfigKeys()
     end
 
     if cfg.fovValue then fovValue=cfg.fovValue;for idx,v in ipairs(fovOptions) do if v==fovValue then fovIndex=idx end end end
+    if cfg.stretchAmount then stretchAmount = tonumber(cfg.stretchAmount) or stretchAmount end
+    if cfg.stretchEnabled then
+        pcall(setStretchedRes, true)
+        if setStretchVisual then pcall(setStretchVisual, true) end
+    end
     if cfg.chromeImageVisible~=nil then _G._K7Duels_bgImageVisible=cfg.chromeImageVisible==true end
     perButtonDragEnabled=true
     if cfg.autoMoveSwing~=nil then autoMoveSwingEnabled=cfg.autoMoveSwing==true end
