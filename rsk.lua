@@ -11040,47 +11040,6 @@ local function buildGui()
         end
         saveConfig()
     end)
-    antiBatMode = (antiBatMode == "V2") and "V2" or "V1"
-    setAntiBatVisual=mkToggleWithMode(pg,"Anti Bat",
-        {"V1","V2"},
-        (antiBatMode == "V2") and "V2" or "V1",
-        function(on)
-            if _G.AmbitiousAntiBat and _G.AmbitiousAntiBat.setEnabled then
-                _G.AmbitiousAntiBat.setEnabled(on)
-            else
-                _G.AmbitiousAntiBatEnabled = on == true
-                if on then startAntiBat() else stopAntiBat() end
-            end
-            saveConfig()
-        end,
-        function(mode)
-            antiBatMode = (mode == "V2") and "V2" or "V1"
-            if _G.AmbitiousAntiBatEnabled then
-                if _G.AmbitiousAntiBat and _G.AmbitiousAntiBat.setEnabled then
-                    _G.AmbitiousAntiBat.setEnabled(false)
-                    task.wait(0.05)
-                    _G.AmbitiousAntiBat.setEnabled(true)
-                else
-                    stopAntiBat(); startAntiBat()
-                end
-            end
-            saveConfig()
-        end
-    )
-    if setAntiBatVisual and _G.AmbitiousAntiBatEnabled then setAntiBatVisual(true) end
-
-    setAntiBatV2SpeenVisual=mkToggle(pg,"Anti Bat V2 (Speen Body)",function(on)
-        if on then startAntiBatV2Speen() else stopAntiBatV2Speen() end
-        if mobBtnRefs and mobBtnRefs.antiBatV2 then mobBtnRefs.antiBatV2(antiBatV2SpeenEnabled) end
-        saveConfig()
-    end)
-    if setAntiBatV2SpeenVisual then setAntiBatV2SpeenVisual(antiBatV2SpeenEnabled==true) end
-    antiBatV2SpeenBox=mkBoxRow(pg,"Speen Body Speed",antiBatV2SpeenSpeed or 80,function(v)
-        if v and v>0 and v<=500 then
-            antiBatV2SpeenSpeed=v
-            saveConfig()
-        end
-    end)
 
     setBodyLockVisual=mkToggle(pg,"Body Lock",function(on)
         if _G._VisibleSetBodyLock then _G._VisibleSetBodyLock(on) else bodyLockEnabled = on == true end
@@ -12730,12 +12689,8 @@ local function loadConfigKeys()
     if cfg.antiBatV2SpeenSpeed then antiBatV2SpeenSpeed = tonumber(cfg.antiBatV2SpeenSpeed) or antiBatV2SpeenSpeed end
 
     if cfg.antiBatMode == "V1" or cfg.antiBatMode == "V2" then antiBatMode = cfg.antiBatMode end
-    if cfg.antiBat ~= nil then
-        _G.AmbitiousAntiBatEnabled = cfg.antiBat == true
-        if _G.AmbitiousAntiBat and _G.AmbitiousAntiBat.setEnabled then
-            pcall(_G.AmbitiousAntiBat.setEnabled, _G.AmbitiousAntiBatEnabled)
-        end
-    end
+    _G.AmbitiousAntiBatEnabled = false
+    antiBatV2SpeenEnabled = false
     if cfg.batCounterMode == "V1" or cfg.batCounterMode == "V2" then
         batCounterMode = cfg.batCounterMode
     end
@@ -12838,11 +12793,6 @@ local function loadConfigState()
             if InfJump.mode == "hold" then startHoldMode() end
         end
         if cfg.medusaCounter then medusaCounterEnabled=true;if setMedusaVisual then setMedusaVisual(true) end;setupMedusa(LP.Character) end
-        if cfg.antiBatV2SpeenEnabled then
-            antiBatV2SpeenEnabled = true
-            if setAntiBatV2SpeenVisual then setAntiBatV2SpeenVisual(true) end
-            task.defer(function() pcall(startAntiBatV2Speen) end)
-        end
         if cfg.batCounter then batCounterEnabled=true;if setBatCounterVisual then setBatCounterVisual(true) end;startBatCounter() end
         refreshSpeedModeLabel()
         if cfg.autoTPEnabled then autoTPEnabled=true;if setAutoTPVisual then setAutoTPVisual(true) end;startAutoTP() end
