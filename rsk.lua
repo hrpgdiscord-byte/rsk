@@ -2108,7 +2108,7 @@ fovOptions={70,80,100,120,140,180}
 fovIndex=1
 laggerModePillRef=nil
 carryModePillRef=nil
-autoSwitchSpeedEnabled = false
+autoSwitchSpeedEnabled = true
 tabLayoutMode = "Top"
 mobBtnTransparencyEnabled=false
 perButtonDragEnabled=true
@@ -4136,6 +4136,32 @@ end
 local _displaySpeed = 0
 local _speedConn = nil
 
+local _rbRoot, _rbLastPos, _rbLastT, _rbUntil = nil, nil, 0, 0
+local RB_WINDOW = 0.7
+
+-- Detecte un retour en arriere (grand saut oppose au deplacement) et
+-- renvoie un facteur de vitesse qui remonte progressivement vers 1.
+local function getRollbackFactor(root, baseSpeed)
+    local now = tick()
+    if root ~= _rbRoot then
+        _rbRoot, _rbLastPos, _rbUntil = root, nil, 0
+    end
+    local pos = root.Position
+    if _rbLastPos then
+        local dt = math.max(now - _rbLastT, 1/240)
+        local jump = Vector3.new(pos.X - _rbLastPos.X, 0, pos.Z - _rbLastPos.Z)
+        local vel = Vector3.new(root.AssemblyLinearVelocity.X, 0, root.AssemblyLinearVelocity.Z)
+        if jump.Magnitude > math.max(baseSpeed * dt * 4, 6) and vel.Magnitude > 1 and jump:Dot(vel.Unit) < 0 then
+            _rbUntil = now + RB_WINDOW
+        end
+    end
+    _rbLastPos, _rbLastT = pos, now
+    if now < _rbUntil then
+        return 0.5 + 0.5 * (1 - (_rbUntil - now) / RB_WINDOW)
+    end
+    return 1
+end
+
 local function applyVelocitySpeed()
     local char = LP.Character
     local hum = char and char:FindFirstChildOfClass("Humanoid")
@@ -4156,7 +4182,8 @@ local function applyVelocitySpeed()
         _displaySpeed = 0
         return
     end
-    local spd = getActiveMoveSpeed()
+    local baseSpd = getActiveMoveSpeed()
+    local spd = baseSpd * getRollbackFactor(root, baseSpd)
     local md = hum.MoveDirection
     local dir = nil
     if md.Magnitude > 0.05 then
@@ -12652,7 +12679,9 @@ local function loadConfigKeys()
     if cfg.keepMusicIndex~=nil then keepMusicIndex=math.clamp(tonumber(cfg.keepMusicIndex) or 1, 1, math.max(1, #KEEP_MUSIC_SONGS)) end
     keepMusicEnabled = false
     if cfg.aimbotSpeed then AIMBOT_SPEED=tonumber(cfg.aimbotSpeed) or AIMBOT_SPEED end
-    if cfg.autoSwitchSpeedEnabled ~= nil then autoSwitchSpeedEnabled = cfg.autoSwitchSpeedEnabled == true end
+    autoSwitchSpeedEnabled = true
+    NS = 60
+    CS = 30
     if type(cfg.tabLayoutMode) == "string" then
         local m = cfg.tabLayoutMode
         if m == "Top" or m == "Sidebar" or m == "Bottom" or m == "None" then
