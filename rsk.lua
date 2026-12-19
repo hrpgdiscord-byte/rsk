@@ -12269,92 +12269,6 @@ local function buildGui()
     end)
     if setOppSpeedVisual then setOppSpeedVisual(opponentSpeedEnabled~=false) end
 
-    setKeepMusicVisual = mkToggle(pg, "Keep Song On", function(on)
-        if on then
-            startKeepMusic(keepMusicIndex or 1)
-        else
-            stopKeepMusic()
-            stopPreview()
-        end
-        pcall(saveConfig)
-    end)
-    if setKeepMusicVisual then setKeepMusicVisual(keepMusicEnabled == true) end
-
-    do
-        local row = mkRow(pg, 34)
-        mkLabel(row, "Music Studio")
-        local openBtn = Instance.new("TextButton", row)
-        openBtn.Size = UDim2.new(0, 58, 0, 22)
-        openBtn.Position = UDim2.new(1, -66, 0.5, -11)
-        openBtn.BackgroundColor3 = PINK3
-        openBtn.BorderSizePixel = 0
-        openBtn.Text = "Open"
-        openBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
-        openBtn.Font = Enum.Font.GothamBold
-        openBtn.TextSize = 10
-        openBtn.AutoButtonColor = false
-        openBtn.ZIndex = 10
-        Instance.new("UICorner", openBtn).CornerRadius = UDim.new(0, 6)
-        openBtn.Activated:Connect(function()
-            if _anyKeyListening then return end
-            if musicUI and musicUI.open then musicUI.open() end
-        end)
-    end
-
-    do
-        local row = mkRow(pg, 34)
-        mkLabel(row, "Backgrounds")
-        local openBtn = Instance.new("TextButton", row)
-        openBtn.Size = UDim2.new(0, 58, 0, 22)
-        openBtn.Position = UDim2.new(1, -66, 0.5, -11)
-        openBtn.BackgroundColor3 = PINK3
-        openBtn.BorderSizePixel = 0
-        openBtn.Text = "Open"
-        openBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
-        openBtn.Font = Enum.Font.GothamBold
-        openBtn.TextSize = 10
-        openBtn.AutoButtonColor = false
-        openBtn.ZIndex = 10
-        Instance.new("UICorner", openBtn).CornerRadius = UDim.new(0, 6)
-        openBtn.Activated:Connect(function()
-            if bgUI and bgUI.open then bgUI.open() end
-        end)
-    end
-
-
-    do
-        local row = mkRow(pg, 34)
-        mkLabel(row, "Tabs Layout")
-        local openBtn = Instance.new("TextButton", row)
-        openBtn.Size = UDim2.new(0, 58, 0, 22)
-        openBtn.Position = UDim2.new(1, -66, 0.5, -11)
-        openBtn.BackgroundColor3 = PINK3
-        openBtn.BorderSizePixel = 0
-        openBtn.Text = "Open"
-        openBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
-        openBtn.Font = Enum.Font.GothamBold
-        openBtn.TextSize = 10
-        openBtn.AutoButtonColor = false
-        openBtn.ZIndex = 10
-        Instance.new("UICorner", openBtn).CornerRadius = UDim.new(0, 6)
-        openBtn.Activated:Connect(function()
-            refreshLayoutSelection()
-            if layUI and layUI.open then layUI.open() end
-        end)
-    end
-
-    setIntroVisual=mkToggle(pg,"Show Intro",function(on)
-        introEnabled = on == true
-        pcall(function()
-            if getgenv then
-                getgenv()._K7IntroEnabled = introEnabled
-                if type(getgenv()._K7DuelsCfg)~="table" then getgenv()._K7DuelsCfg = {} end
-                getgenv()._K7DuelsCfg.introEnabled = introEnabled
-            end
-        end)
-        saveConfig()
-    end)
-    if setIntroVisual then setIntroVisual(introEnabled==true) end
     if setNoCamCollisionVisual then setNoCamCollisionVisual(noCamCollisionEnabled==true) end
     if noCamCollisionEnabled then pcall(function() LP.DevCameraOcclusionMode = Enum.DevCameraOcclusionMode.Invisicam end) end
     setLockVisual=mkToggle(pg,"Lock UI",function(on) uiLocked=on==true;saveConfig() end)
@@ -12733,10 +12647,10 @@ local function loadConfigKeys()
         pcall(function() _G._VisibleRagdollTimer.SetPlayerEnabled(true) end)
         pcall(function() _G._VisibleRagdollTimer.SetEnemyEnabled(true) end)
     end
-    if cfg.introEnabled ~= nil then introEnabled = cfg.introEnabled == true end
+    introEnabled = false
     if cfg.selectedIntroMusic~=nil then selectedIntroMusic=math.clamp(tonumber(cfg.selectedIntroMusic) or 1, 1, 10) end
     if cfg.keepMusicIndex~=nil then keepMusicIndex=math.clamp(tonumber(cfg.keepMusicIndex) or 1, 1, math.max(1, #KEEP_MUSIC_SONGS)) end
-    if cfg.keepMusicEnabled~=nil then keepMusicEnabled=cfg.keepMusicEnabled==true end
+    keepMusicEnabled = false
     if cfg.aimbotSpeed then AIMBOT_SPEED=tonumber(cfg.aimbotSpeed) or AIMBOT_SPEED end
     if cfg.autoSwitchSpeedEnabled ~= nil then autoSwitchSpeedEnabled = cfg.autoSwitchSpeedEnabled == true end
     if type(cfg.tabLayoutMode) == "string" then
@@ -12842,6 +12756,7 @@ task.spawn(function()
             end
         end
     end)
+    introEnabled = false
     if introEnabled then
         local SoundService = game:GetService("SoundService")
         local introSong = Instance.new("Sound", SoundService)
