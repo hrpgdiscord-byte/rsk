@@ -9075,8 +9075,8 @@ local function createStealBar()
     progressPct.TextYAlignment = Enum.TextYAlignment.Center
     progressPct.ZIndex = 83
     local pbg = Instance.new("Frame", bar)
-    pbg.Size = UDim2.new(0.94, 0, 0, 14)
-    pbg.Position = UDim2.new(0.03, 0, 0, 32)
+    pbg.Size = UDim2.new(0.92, 0, 0, 16)
+    pbg.Position = UDim2.new(0.04, 0, 0, 31)
     pbg.BackgroundColor3 = COL_TRACK
     pbg.BackgroundTransparency = 0.35
     pbg.BorderSizePixel = 0
