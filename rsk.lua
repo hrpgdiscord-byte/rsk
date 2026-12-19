@@ -9027,26 +9027,21 @@ local function createStealBar()
     local bg = Instance.new("Frame", bar)
     bg.Size = UDim2.new(1, 0, 1, 0)
     bg.BackgroundColor3 = COL_BG
-    bg.BackgroundTransparency = 0.8
+    bg.BackgroundTransparency = 0.35
     bg.BorderSizePixel = 0
     bg.ZIndex = 80
-    Instance.new("UICorner", bg).CornerRadius = UDim.new(0, 9)
-    local stroke = Instance.new("UIStroke", bg)
-    stroke.Color = Color3.fromRGB(0, 0, 0)
-    stroke.Thickness = 2
-    stroke.Transparency = 0
-    stroke.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+    Instance.new("UICorner", bg).CornerRadius = UDim.new(1, 0)
     local bannerFrame = Instance.new("Frame", bar)
     bannerFrame.Size = UDim2.new(1, 0, 0, 22)
     bannerFrame.BackgroundColor3 = COL_BG2
-    bannerFrame.BackgroundTransparency = 0.8
+    bannerFrame.BackgroundTransparency = 1
     bannerFrame.BorderSizePixel = 0
     bannerFrame.ZIndex = 82
-    Instance.new("UICorner", bannerFrame).CornerRadius = UDim.new(0, 9)
+    Instance.new("UICorner", bannerFrame).CornerRadius = UDim.new(1, 0)
     progressRadLbl = Instance.new("TextLabel", bannerFrame)
     progressRadLbl.Name = "BannerLabel"
-    progressRadLbl.Size = UDim2.new(1, -54, 1, 0)
-    progressRadLbl.Position = UDim2.new(0, 10, 0, 0)
+    progressRadLbl.Size = UDim2.new(1, -70, 1, 0)
+    progressRadLbl.Position = UDim2.new(0, 18, 0, 0)
     progressRadLbl.BackgroundTransparency = 1
     progressRadLbl.Text = "RSK ON TOP  •  Ping: 0ms  •  FPS: 0"
     progressRadLbl.TextColor3 = COL_WHITE
@@ -9082,7 +9077,7 @@ local function createStealBar()
     pbg.BackgroundTransparency = 0.35
     pbg.BorderSizePixel = 0
     pbg.ZIndex = 82
-    Instance.new("UICorner", pbg).CornerRadius = UDim.new(0, 6)
+    Instance.new("UICorner", pbg).CornerRadius = UDim.new(1, 0)
     progressFill = Instance.new("Frame", pbg)
     progressFill.Name = "ProgressFill"
     progressFill.Size = UDim2.new(0, 0, 1, 0)
@@ -9090,7 +9085,7 @@ local function createStealBar()
     progressFill.BackgroundTransparency = 0
     progressFill.BorderSizePixel = 0
     progressFill.ZIndex = 83
-    Instance.new("UICorner", progressFill).CornerRadius = UDim.new(0, 6)
+    Instance.new("UICorner", progressFill).CornerRadius = UDim.new(1, 0)
     stealBarFrame = bar
     local function getPingMsLocal()
         if type(getPingMs) == "function" then
@@ -9723,13 +9718,13 @@ local function buildGui()
                 end
                 if solidBg then
                     setExtraBg(solidBg, hasBg, 9)
-                    if hasBg then solidBg.BackgroundTransparency = 0.8 else solidBg.BackgroundTransparency = 0.8 end
+                    solidBg.BackgroundTransparency = 0.35
                 else
                     setExtraBg(bar, hasBg, 9)
                 end
                 if banner and banner:IsA("Frame") then
                     setExtraBg(banner, hasBg, 9)
-                    if hasBg then banner.BackgroundTransparency = 0.8 else banner.BackgroundTransparency = 0.8 end
+                    banner.BackgroundTransparency = 1
                 end
             end
         end)
