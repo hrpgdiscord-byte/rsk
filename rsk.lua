@@ -1,7 +1,7 @@
 if not game:IsLoaded() then
    game.Loaded:Wait()
 end
--- RSK ON TOP | Mobile + PC (UNC / Synapse / Fluxus / Solara / Delta / Wave / etc.)
+-- RSK HUB | Mobile + PC (UNC / Synapse / Fluxus / Solara / Delta / Wave / etc.)
 local Players = game:GetService("Players")
 local TweenService = game:GetService("TweenService")
 local UIS = game:GetService("UserInputService")
@@ -214,7 +214,7 @@ end
 
 
 -- ============================================================
--- TP BAT (Exe Hub V1 / V2 / V3) — logic only, RSK ON TOP UI
+-- TP BAT (Exe Hub V1 / V2 / V3) — logic only, RSK HUB UI
 -- ============================================================
 do
     local Players = game:GetService("Players")
@@ -1153,7 +1153,7 @@ local function K7ApplyCustomSky(mode)
 end
 
 -- ============================================================
--- GUI THEME SYSTEM – RSK ON TOP BLUE
+-- GUI THEME SYSTEM – RSK HUB BLUE
 -- ============================================================
 currentGuiTheme = "Azure"
 
@@ -1180,9 +1180,9 @@ GUI_THEMES = {
         STEAL_BG=Color3.fromRGB(20,20,22), STEAL_FILL=Color3.fromRGB(220,220,230), STEAL_ACCENT=Color3.fromRGB(230,230,240),
         PARTICLE=Color3.fromRGB(210,210,220),
     },
-    -- RSK ON TOP blue (default)
+    -- RSK HUB blue (default)
     ["Azure"] = {
-        -- RSK ON TOP blue theme (forced default)
+        -- RSK HUB blue theme (forced default)
         BG=Color3.fromRGB(22,26,32), BG2=Color3.fromRGB(27,34,44), ROW_BG=Color3.fromRGB(34,43,55),
         ROW_BORDER=Color3.fromRGB(68,89,120), WHITE=Color3.fromRGB(255, 255, 255), GRAY=Color3.fromRGB(148,166,190),
         INP=Color3.fromRGB(31,38,48), ACCENT=Color3.fromRGB(255, 255, 255), ACCENT2=Color3.fromRGB(104,157,230),
@@ -1841,7 +1841,7 @@ local function _animStartSystem(char)
     end
 end
 
--- Public API matching RSK ON TOP call sites
+-- Public API matching RSK HUB call sites
 function applyAnimPack(packName)
     if applyingAnim then return false end
     applyingAnim = true
@@ -2383,7 +2383,7 @@ end
 function AntiDie:start() self:toggle(true) end
 
 -- ============================================================
--- ANTI BAT (Batman Hub engine as V1) + RSK ON TOP Aka V2
+-- ANTI BAT (Batman Hub engine as V1) + RSK HUB Aka V2
 -- ============================================================
 _G.AmbitiousAntiBatEnabled = _G.AmbitiousAntiBatEnabled == true
 do
@@ -9063,7 +9063,7 @@ local function createStealBar()
     progressRadLbl.Size = UDim2.new(1, -70, 1, 0)
     progressRadLbl.Position = UDim2.new(0, 18, 0, 0)
     progressRadLbl.BackgroundTransparency = 1
-    progressRadLbl.Text = "RSK ON TOP  •  Ping: 0ms  •  FPS: 0"
+    progressRadLbl.Text = "RSK HUB  •  Ping: 0ms  •  FPS: 0"
     progressRadLbl.TextColor3 = COL_WHITE
     progressRadLbl.Font = Enum.Font.GothamBold
     progressRadLbl.TextSize = 9
@@ -9156,7 +9156,7 @@ local function createStealBar()
             if fpsElapsed > 0 then fps = math.floor(fpsCounter / fpsElapsed + 0.5) end
             local ping = (type(getPingMs)=="function" and getPingMs()) or getPingMsLocal()
             if progressRadLbl and progressRadLbl.Parent then
-                progressRadLbl.Text = string.format("RSK ON TOP  •  %dms  •  %dfps", ping, fps)
+                progressRadLbl.Text = string.format("RSK HUB  •  %dms  •  %dfps", ping, fps)
             end
             fpsCounter = 0; fpsElapsed = 0
             task.wait(0.5)
@@ -9828,7 +9828,7 @@ local function buildGui()
     dragHandle(header)
     local titleLbl=Instance.new("TextLabel",header)
     titleLbl.Size=UDim2.new(1,-120,0,18);titleLbl.Position=UDim2.new(0,18,0,4)
-    titleLbl.BackgroundTransparency=1;titleLbl.Text="RSK ON TOP"
+    titleLbl.BackgroundTransparency=1;titleLbl.Text="RSK HUB"
     titleLbl.TextColor3=WHITE;titleLbl.Font=Enum.Font.GothamMedium
     titleLbl.TextSize=13;titleLbl.TextXAlignment=Enum.TextXAlignment.Left;titleLbl.ZIndex=8
     local discSmall=Instance.new("TextLabel",header)
@@ -9889,7 +9889,7 @@ local function buildGui()
     miniBtn.Position=UDim2.new(0,16,0.5,-14)
     miniBtn.BackgroundTransparency=1
     miniBtn.BorderSizePixel=0
-    miniBtn.Text="RSK ON TOP"
+    miniBtn.Text="RSK HUB"
     miniBtn.TextColor3=Color3.fromRGB(171,206,255)
     miniBtn.Font=Enum.Font.GothamBlack
     miniBtn.TextSize=13
@@ -9915,7 +9915,7 @@ local function buildGui()
     local MiniLabel=Instance.new("TextLabel",miniBtn)
     MiniLabel.Name="MiniLabel"
     MiniLabel.Visible=false
-    MiniLabel.Text="RSK ON TOP"
+    MiniLabel.Text="RSK HUB"
 
     pcall(function() if type(k7ApplyMiniLogo)=="function" then end end)
     pcall(function() if type(applyCustomBg)=="function" then applyCustomBg(selectedBgId, bgOpacity) end end)
@@ -12825,7 +12825,7 @@ local _okInit, _errInit = pcall(function()
     K7ApplyCustomSky(currentSkyTheme)
 end)
 if not _okInit then
-    warn("[RSK ON TOP] init failed:", tostring(_errInit))
+    warn("[RSK HUB] init failed:", tostring(_errInit))
     pcall(function()
         if getgenv then getgenv()._K7DuelsRunning = false end
     end)
